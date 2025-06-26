@@ -1,0 +1,597 @@
+[
+	{
+		"inputs": [],
+		"stateMutability": "nonpayable",
+		"type": "constructor"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "address",
+				"name": "_owner",
+				"type": "address"
+			},
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "product_name",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "base_price",
+						"type": "uint256"
+					}
+				],
+				"indexed": false,
+				"internalType": "struct Auction.product",
+				"name": "_product",
+				"type": "tuple"
+			}
+		],
+		"name": "AuctionAlreadyAdded",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "address",
+				"name": "_owner",
+				"type": "address"
+			},
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "product_name",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "base_price",
+						"type": "uint256"
+					}
+				],
+				"indexed": false,
+				"internalType": "struct Auction.product",
+				"name": "_product",
+				"type": "tuple"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "_starting_time",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "_auction_time",
+				"type": "uint256"
+			}
+		],
+		"name": "AuctionStarted",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "_message",
+				"type": "string"
+			}
+		],
+		"name": "RevertMessage",
+		"type": "event"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "approveProduct",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"name": "auction_ids",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"name": "auctions",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "auction_id",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "internal_id",
+				"type": "uint256"
+			},
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "product_name",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "base_price",
+						"type": "uint256"
+					}
+				],
+				"internalType": "struct Auction.product",
+				"name": "listed_product",
+				"type": "tuple"
+			},
+			{
+				"internalType": "bool",
+				"name": "started",
+				"type": "bool"
+			},
+			{
+				"internalType": "uint256",
+				"name": "starting_time",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "end_time",
+				"type": "uint256"
+			},
+			{
+				"internalType": "address payable",
+				"name": "owner",
+				"type": "address"
+			},
+			{
+				"components": [
+					{
+						"internalType": "uint256",
+						"name": "bid_value",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "bid_time",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address payable",
+						"name": "bidder",
+						"type": "address"
+					}
+				],
+				"internalType": "struct Auction.bid",
+				"name": "highest_bid",
+				"type": "tuple"
+			},
+			{
+				"internalType": "bool",
+				"name": "ended",
+				"type": "bool"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_product_name",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_base_price",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_starting_time",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_end_time",
+				"type": "uint256"
+			}
+		],
+		"name": "createAuction",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "emptyContractBalance",
+		"outputs": [],
+		"stateMutability": "payable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "endAuction",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "getAuctionDetails",
+		"outputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "auction_id",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "internal_id",
+						"type": "uint256"
+					},
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "product_name",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "base_price",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct Auction.product",
+						"name": "listed_product",
+						"type": "tuple"
+					},
+					{
+						"internalType": "bool",
+						"name": "started",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "starting_time",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "end_time",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address payable",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "bid_value",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "bid_time",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address payable",
+								"name": "bidder",
+								"type": "address"
+							}
+						],
+						"internalType": "struct Auction.bid",
+						"name": "highest_bid",
+						"type": "tuple"
+					},
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "bid_value",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "bid_time",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address payable",
+								"name": "bidder",
+								"type": "address"
+							}
+						],
+						"internalType": "struct Auction.bid[]",
+						"name": "bids",
+						"type": "tuple[]"
+					},
+					{
+						"internalType": "address payable[]",
+						"name": "bidders",
+						"type": "address[]"
+					},
+					{
+						"internalType": "bool",
+						"name": "ended",
+						"type": "bool"
+					}
+				],
+				"internalType": "struct Auction.auction",
+				"name": "",
+				"type": "tuple"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getAuctionIds",
+		"outputs": [
+			{
+				"internalType": "string[]",
+				"name": "",
+				"type": "string[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getContractBalance",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "page_id",
+				"type": "uint256"
+			}
+		],
+		"name": "getLiveIds",
+		"outputs": [
+			{
+				"internalType": "string[]",
+				"name": "",
+				"type": "string[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "page_id",
+				"type": "uint256"
+			}
+		],
+		"name": "getPastIds",
+		"outputs": [
+			{
+				"internalType": "string[]",
+				"name": "",
+				"type": "string[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "page_id",
+				"type": "uint256"
+			}
+		],
+		"name": "getUpcomingIds",
+		"outputs": [
+			{
+				"internalType": "string[]",
+				"name": "",
+				"type": "string[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			},
+			{
+				"internalType": "address",
+				"name": "_bidder",
+				"type": "address"
+			}
+		],
+		"name": "getWithdrawalAmount",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "live_count",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "makeBid",
+		"outputs": [],
+		"stateMutability": "payable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "past_count",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "startAuction",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_auction_id",
+				"type": "string"
+			}
+		],
+		"name": "withdrawBid",
+		"outputs": [],
+		"stateMutability": "payable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			},
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "withdrawals",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	}
+]
